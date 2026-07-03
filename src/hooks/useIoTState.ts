@@ -572,8 +572,8 @@ export function useIoTState() {
   const totalHoursOn = allDevices.reduce((sum, d) => sum + (d.status === 'on' ? d.runningTimeHours : 0), 0);
   const todayEnergyKwh = Math.round((12.45 + (totalHoursOn * 0.05)) * 100) / 100;
   
-  // Cost = kWh * 0.15 USD rate
-  const estimatedCostToday = Math.round((todayEnergyKwh * 0.15) * 100) / 100;
+  // Cost = kWh * 12 BDT rate
+  const estimatedCostToday = Math.round((todayEnergyKwh * 12) * 100) / 100;
 
   const activeAlertsCount = alerts.filter(a => a.status === 'active').length;
 

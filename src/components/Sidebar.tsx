@@ -15,6 +15,8 @@ import {
 } from 'lucide-react';
 import { ActiveTab } from '../types';
 
+const logoPath = '/src/assets/images/voltvision_logo_1783118335137.jpg';
+
 interface SidebarProps {
   activeTab: ActiveTab;
   setActiveTab: (tab: ActiveTab) => void;
@@ -63,12 +65,17 @@ export default function Sidebar({
         {/* Header Branding */}
         <div className="flex items-center justify-between p-6 border-b border-neutral-800/60">
           <div className="flex items-center space-x-3">
-            <div className="p-2.5 bg-blue-600/25 rounded-xl border border-blue-500/30 text-blue-400">
-              <Zap className="w-6 h-6 animate-pulse" />
+            <div id="sidebar-logo-container" className="w-20 h-20 flex-shrink-0 rounded-xl overflow-hidden border border-neutral-800 bg-neutral-950 flex items-center justify-center p-1">
+              <img 
+                src={logoPath} 
+                alt="VoltVision Logo" 
+                className="w-full h-full object-contain" 
+                referrerPolicy="no-referrer"
+              />
             </div>
             <div>
-              <h1 className="text-lg font-bold text-white tracking-tight leading-none">VoltVision</h1>
-              <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-500">Enterprise Core</span>
+              <h1 className="text-2xl font-extrabold text-white tracking-tight leading-tight">VoltVision</h1>
+              <span className="text-xs font-mono uppercase tracking-widest text-neutral-500">Enterprise Core</span>
             </div>
           </div>
           <button 

@@ -54,13 +54,13 @@ export default function EnergyCharts({ rooms, livePowerData }: EnergyChartsProps
 
   // 4. Electricity Cost Trend (weekly expenditure)
   const weeklyCostData = [
-    { day: 'Mon', cost: 1.85 },
-    { day: 'Tue', cost: 2.10 },
-    { day: 'Wed', cost: 1.95 },
-    { day: 'Thu', cost: 2.45 },
-    { day: 'Fri', cost: 2.20 },
-    { day: 'Sat', cost: 0.85 },
-    { day: 'Sun', cost: 0.40 },
+    { day: 'Mon', cost: 222 },
+    { day: 'Tue', cost: 252 },
+    { day: 'Wed', cost: 234 },
+    { day: 'Thu', cost: 294 },
+    { day: 'Fri', cost: 264 },
+    { day: 'Sat', cost: 102 },
+    { day: 'Sun', cost: 48 },
   ];
 
   // Custom tooltips for nice styling
@@ -238,19 +238,19 @@ export default function EnergyCharts({ rooms, livePowerData }: EnergyChartsProps
               <BarChart data={weeklyCostData}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#262626" />
                 <XAxis dataKey="day" stroke="#737373" fontSize={10} />
-                <YAxis stroke="#737373" fontSize={10} prefix="$" />
+                <YAxis stroke="#737373" fontSize={10} prefix="৳" />
                 <Tooltip content={<CustomTooltip />} />
                 <Bar 
                   dataKey="cost" 
                   name="Energy Cost" 
                   fill="#10b981" 
                   radius={[4, 4, 0, 0]}
-                  unit=" USD"
+                  unit=" BDT"
                 >
                   {weeklyCostData.map((entry, index) => (
                     <Cell 
                       key={`cell-${index}`} 
-                      fill={entry.cost > 2.0 ? '#10b981' : '#059669'} 
+                      fill={entry.cost > 240 ? '#10b981' : '#059669'} 
                     />
                   ))}
                 </Bar>
